@@ -1,0 +1,16 @@
+﻿<!DOCTYPE html>
+<html>
+    @Html.Partial("_PartialPageLinkHead")
+<body>
+    <header class="bg-header-footer">
+        @Html.Partial("_PartialPageHeader")
+    </header>
+    <div class="container mt-5">
+        @RenderBody()
+    </div>
+
+    @Html.Partial("_PartialPageFooter")
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

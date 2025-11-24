@@ -1,0 +1,105 @@
+﻿@model List<WebBanGiay.Models.HoaDon>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+@using WebBanGiay.Models.Identity;
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Admin">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Hóa đơn</li>
+    </ol>
+</nav>
+<h2 class="">Danh sách hóa đơn</h2>
+<hr />
+<div class="col-12">
+    <div class="table-card">
+        <div class="table-responsive">
+            <form method="post" action="/Admin/HoaDon/updateTinhTrang">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Mã hóa đơn</th>
+                            <th>Tên khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Hình thức thanh toán</th>
+                            <th>Thành tiền</th>
+                            <th>Sản phẩm</th>
+                            <th>Ngày đặt</th>
+                            <th>Tình trạng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var i in Model)
+                        {
+
+                            <tr>
+                                <td>@i.IdHoaDon</td>
+                                <td>
+                                    @{
+                                        AppDbConText db = new AppDbConText();
+                                        List<AppUser> dsUser = db.Users.ToList();
+                                        string name = dsUser.FirstOrDefault(t => t.Id == i.IdUser).HoTen;
+                                    }
+                                    @name
+                                </td>
+                                <td>@i.DiaChiGiaoHang</td>
+                                <td>@i.PhuongThucThanhToan</td>
+                                <td>@i.ThanhTien</td>
+                                <td>
+                                    @{
+                                        var sanPham = i.hoaDonChiTiets.Where(t => t.IdHoaDon == i.IdHoaDon);
+                                    }
+                                    @foreach (var j in sanPham)
+                                    {
+                                        <a href="Admin/SanPham/Details/@j.sanPhamBienThe.sanPham.IdSP">@j.sanPhamBienThe.sanPham.tenSP</a>
+                                        if (j != null)
+                                        {
+                                            <a>,</a>
+                                        }
+                                    }
+                                </td>
+                                <td>@i.NgayDat</td>
+                                <td width="12%">
+                                    <form method="post" action="/Admin/HoaDon/updateTinhTrang">
+                                        <input type="hidden" name="id" value="@i.IdHoaDon" />
+                                        <select class="form-select" name="tinhTrang" onchange="this.form.submit()">
+                                            @foreach (var j in ViewBag.TinhTrang)
+                                            {
+                                                if (j == i.TinhTrang)
+                                                {
+                                                    <option value="@j" selected>@j</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@j">@j</option>
+                                                }
+                                            }
+                                        </select>
+                                    </form>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-content-center">
+                                        <a class="btn btn-warning mx-2" href="/Admin/HoaDon/ChiTietHoaDon/@i.IdHoaDon">
+                                            Xem
+                                        </a>
+                                        <form method="post" action="/Admin/HoaDon/Delete">
+                                            <input type="hidden" name="id" value="@i.IdHoaDon" />
+                                            <button class="btn btn-danger " type="submit">Xóa</button>
+                                        </form>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+        </div>
+    </div>
+</div>
+
+
+<

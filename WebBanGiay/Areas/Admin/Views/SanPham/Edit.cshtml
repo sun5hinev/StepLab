@@ -1,0 +1,215 @@
+﻿@model WebBanGiay.Models.sanPham
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+<h2>Chỉnh sửa sản phẩm</h2>
+<div class="w-75 mx-auto">
+    <form method="post" action="/Admin/SanPham/Edit/">
+        <div class="mb-3">
+            <label class="form-label">Tên sản phẩm</label>
+            <input type="hidden" name="IdSP" value="@Model.IdSP" />
+            <input type="text" name="tenSP" class="form-control" placeholder="Tên sản phẩm"
+                   value="@Model.tenSP">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mô tả sản phẩm</label>
+            <input type="text" name="moTa" class="form-control" placeholder="Mô tả sản phẩm"
+                   value="@Model.moTa">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Giá bán</label>
+            <input type="text" name="Gia" class="form-control" placeholder="Giá bán"
+                   value="@Model.Gia">
+        </div>
+        <div class="row">
+            <div class="mb-3 col-sm-4">
+                <label class="form-label">Danh mục</label>
+                <select class="form-select" name="IdDMuc">
+                    <option selected>Chọn danh mục</option>
+                    @foreach (var i in ViewBag.DanhMuc)
+                    {
+                        if (i.IdDMuc == Model.IdDMuc)
+                        {
+                            <option value="@i.IdDMuc" selected>@i.tenDMuc</option>
+                        }
+                        else
+                        {
+                            <option value="@i.IdDMuc">@i.tenDMuc</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3 col-sm-4">
+                <label class="form-label">Thương hiệu</label>
+                <select class="form-select" name="IdHang">
+                    <option selected>Chọn thương hiệu</option>
+                    @foreach (var i in ViewBag.Hang)
+                    {
+                        if (i.IdHang == Model.IdHang)
+                        {
+
+                            <option value="@i.IdHang" selected>@i.tenHang</option>
+                        }
+                        else
+                        {
+                            <option value="@i.IdHang">@i.tenHang</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3 col-sm-4">
+                <label class="form-label">Màu sắc</label>
+                <select class="form-select" name="Mau">
+                    <option selected>Chọn màu sắc</option>
+                    @foreach (var i in ViewBag.Mau)
+                    {
+                        if (Model.sanPhamBienThe.FirstOrDefault(t => t.IdSP == Model.IdSP).IdMau == i.IdMau)
+                        {
+                            <option value="@i.IdMau" selected>@i.tenMau</option>
+                        }
+                        else
+                        {
+                            <option value="@i.IdMau">@i.tenMau</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+        <div>
+            <a class="btn btn-outline-success" onclick="addSize()">Thêm Size</a>
+            <div id="dsSize" class=" border-1 border rounded-2 my-2">
+                @foreach (var i in Model.sanPhamBienThe.Where(t => t.IdSP == Model.IdSP))
+                {
+                    <div class="row p-2">
+                        <div class="mb-3 col-sm-5">
+                            <label class="form-label">Size</label>
+                            <select class="form-select" name="dsSize">
+                                <option selected>Chọn Size</option>
+                                @foreach (var s in ViewBag.Size)
+                                {
+                                    if (i.IdSize == s.IdSize)
+                                    {
+
+                                        <option value="@s.IdSize" selected>@s.tenSize</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@s.IdSize">@s.tenSize</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3 col-sm-5">
+                            <label class="form-label">Số lượng</label>
+                            <input type="text" name="dsSl" class="form-control" placeholder="Tên sản phẩm"
+                                   value="@i.SoLuong">
+                        </div>
+                        <div class="mb-3 col-sm-2">
+                            <input type="button" class="btn btn-danger form-control" value="Xóa" onclick="xoa(this)">
+                        </div>
+                    </div>
+                }
+            </div>
+            <button type="button" class="btn btn-outline-success mt-3" id="btnAddFile">
+                Thêm ảnh
+            </button>
+            <input type="file" id="fileInput" name="files" class="btn btn-outline-success mt-3" multiple style="display:none;">
+            <div id="dsAnh" class=" border-1 border rounded-2 my-2">
+                @foreach (var i in Model.Anh.Where(t => t.IdSP == Model.IdSP))
+                {
+                    <div class="d-flex align-items-center mb-2 w-100">
+                        <img src="@i.ImageURL" class="me-2" style="width: 100px; height: 100px; object-fit: cover;" />
+                        <button type="button" class="btn btn-danger btn-sm p-1" id="btnxoa">Xóa</button>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-primary">Thêm</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let i = 0;
+    function addSize() {
+        const s = document.getElementById("dsSize");
+        const t = document.createElement("div");
+        t.className = "row p-2";
+        t.innerHTML = `
+            <div class="mb-3 col-sm-5">
+                <label class="form-label">Size</label>
+               <select class="form-select" name="dsSize">
+                    <option selected>Chọn Size</option>
+                    @foreach (var i in ViewBag.Size)
+                    {
+                        <option value="@i.IdSize">@i.tenSize</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3 col-sm-5">
+                <label class="form-label">Số lượng</label>
+                <input type="text" name="dsSl" class="form-control" placeholder="Tên sản phẩm">
+            </div>
+            <div class="mb-3 col-sm-2">
+                <input type="button" class="btn btn-danger form-control" value="Xóa" onclick="xoa(this)">
+            </div>
+      `;
+        s.appendChild(t);
+        i++;
+    }
+
+    let selectedFiles = []; // lưu file đã chọn
+
+    document.getElementById("inputFiles").addEventListener("change", (e) => {
+        const files = Array.from(e.target.files);
+
+        files.forEach(file => {
+            // kiểm tra định dạng
+            if (!file.type.startsWith("image/")) {
+                alert("Chỉ được chọn file ảnh!");
+                return;
+            }
+
+            // kiểm tra kích thước (vd: < 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                alert("Ảnh phải nhỏ hơn 2MB!");
+                return;
+            }
+
+            selectedFiles.push(file);
+            previewImages();
+        });
+
+        e.target.value = ""; // reset input
+    });
+
+    function previewImages() {
+        const preview = document.getElementById("preview");
+        preview.innerHTML = "";
+
+        selectedFiles.forEach((file, index) => {
+            const url = URL.createObjectURL(file);
+            preview.innerHTML += `
+            <div class="position-relative m-2">
+                <img src="${url}" class="img-thumbnail" style="width:120px;height:120px;object-fit:cover;">
+                <button class="btn btn-danger btn-sm position-absolute" style="top:0;right:0;"
+                    onclick="removeFile(${index})">X</button>
+            </div>`;
+        });
+    }
+
+    function removeFile(i) {
+        selectedFiles.splice(i, 1); // xóa phần tử
+        previewImages(); // cập nhật lại giao diện
+    }
+    function xoa(b) {
+        b.closest(".row").remove();
+    }
+</script>
+

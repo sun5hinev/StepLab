@@ -1,0 +1,104 @@
+﻿@model List<WebBanGiay.Models.sanPham>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Sản phẩm</li>
+    </ol>
+</nav>
+<h2 class="">Danh sách sản phẩm</h2>
+<hr />
+<div class="col-12">
+    <div class="card-header">
+        <a href="/Admin/SanPham/Create" class="btn btn-primary mt-2">Thêm sản phẩm</a>
+    </div>
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mã sản phẩm</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Mô tả</th>
+                        <th>Giá bán</th>
+                        <th>Danh mục</th>
+                        <th>Thương hiệu</th>
+                        <th>Màu sắc</th>
+                        <th>Size</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model)
+                    {
+                        <tr>
+                            <td><strong>#@i.IdSP</strong></td>
+                            <td>
+                                @{
+                                    var imageUrl = i.Anh?.FirstOrDefault()?.ImageURL;
+                                }
+                                <a href="/Admin/SanPham/Details/@i.IdSP">
+                                    <img src="@imageUrl" class="mx-auto" style="display: block; width: 130px;height: 130px" />
+                                </a>
+                            </td>
+                            <td>@i.tenSP </td>
+                            <td>@i.moTa </td>
+                            <td>@i.Gia </td>
+                            <td>@i.danhMuc.tenDMuc</td>
+                            <td>@i.Hang.tenHang</td>
+                            <td>
+                                @{
+                                    string mau = string.Empty;
+                                    foreach (var a in i.sanPhamBienThe
+                                        .Where(t => t.IdSP == i.IdSP)
+                                        .GroupBy(t => t.IdMau))
+                                    {
+                                        var first = a.FirstOrDefault();
+                                        if (first != null && first.Mau != null)
+                                        {
+                                            mau += first.Mau.tenMau + " ";
+                                        }
+                                    }
+
+                                }
+                                @mau
+                            </td>
+                            <td>
+                                @{
+                                    string size = string.Empty;
+                                    var btSp = i.sanPhamBienThe.Where(t => t.IdSP == i.IdSP).ToList();
+                                    foreach (var z in btSp)
+                                    {
+                                        if (z != null && size != string.Empty)
+                                        {
+                                            size += ",";
+                                        }
+                                        size += z.Size.tenSize;
+                                    }
+                                }
+                                @size
+                            </td>
+                            <td>
+                                <div class="d-flex">
+                                    <a href="/Admin/SanPham/Edit/@i.IdSP" class="btn btn-warning mx-2">Sửa</a>
+                                    <form method="post" action="/Admin/SanPham/Delete/@i.IdSP">
+                                        <button class="btn btn-danger" type="submit">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+

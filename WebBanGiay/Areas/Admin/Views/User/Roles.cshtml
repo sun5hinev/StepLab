@@ -1,0 +1,47 @@
+﻿@model List<Microsoft.AspNet.Identity.EntityFramework.IdentityRole>
+@{
+    ViewBag.Title = "Quyền";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+       <li class="breadcrumb-item"><a href="/Admin">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Quản lý tài khoản</li>
+        <li class="breadcrumb-item active" aria-current="page">Quyền</li>
+    </ol>
+</nav>
+<h2 class="">Danh sách các Quyền</h2>
+<hr />
+<div class="col-12">
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tên Role</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model)
+                    {
+                        <tr>
+                            <td class="border-1">@i.Name</td>
+                            <td>
+                                <div class="d-flex">
+                                    <a href="/Admin/User/EditRole/@i.Id" class="btn btn-warning mx-2">Sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+

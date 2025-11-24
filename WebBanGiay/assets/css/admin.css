@@ -1,0 +1,390 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    padding: 20px 0;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 0 20px 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+}
+
+    .logo i {
+        color: #6c757d;
+        margin-right: 10px;
+    }
+
+.sidebar-menu {
+    padding: 20px 0;
+}
+
+.menu-item {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+    .menu-item:hover, .menu-item.active {
+        background: #f8f9fa;
+        color: #000;
+        border-left: 3px solid #000;
+    }
+
+    .menu-item i {
+        margin-right: 12px;
+        font-size: 18px;
+    }
+.submenu {
+    display: flex;
+    flex-direction: column;
+    padding-left: 30px;
+}
+
+    .submenu .submenu-item {
+        padding: 10px 0;
+        color: #6c757d;
+        text-decoration: none;
+    }
+
+        .submenu .submenu-item:hover {
+            color: #000;
+        }
+.main-content {
+    margin-left: 260px;
+    padding: 0;
+    transition: all 0.3s;
+}
+.icon-admin{
+    width: 50% !important;
+}
+.top-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.navbar-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+
+.badge-notification {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-area {
+    padding: 30px;
+    background: rgba(196, 196, 196, 0.2);
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s;
+}
+
+    .stat-card:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+    }
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+    margin: 10px 0;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.stat-change {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+    .stat-change.positive {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .stat-change.negative {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+.chart-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    margin-top: 30px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.table-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #e0e0e0;
+    margin-top: 30px;
+}
+
+.product-img {
+    width: 50px;
+    height: 50px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+    .table thead th {
+        border-bottom: 2px solid #e0e0e0;
+        color: #6c757d;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 15px;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+    .status-badge.success {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status-badge.warning {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-badge.pending {
+        background: #cce5ff;
+        color: #004085;
+    }
+
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+    .overlay.active {
+        display: block;
+    }
+
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .sidebar {
+        left: -260px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .search-box {
+        width: 250px;
+    }
+
+    .stat-card {
+        margin-bottom: 20px;
+    }
+    .icon-admin {
+        width: 70% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-navbar {
+        padding: 15px 10px;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+        order: 3;
+        margin-top: 15px;
+    }
+
+    .navbar-actions {
+        gap: 10px;
+    }
+
+    .content-area {
+        padding: 20px 15px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .chart-card, .table-card {
+        padding: 20px 15px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .table {
+        font-size: 14px;
+    }
+
+        .table thead th,
+        .table tbody td {
+            padding: 10px 8px;
+        }
+
+    .product-img {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo {
+        font-size: 20px;
+    }
+    .icon-admin {
+        width: 80%;
+    }
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .stat-label {
+        font-size: 13px;
+    }
+
+ 
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .table {
+        min-width: 500px;
+    }
+}

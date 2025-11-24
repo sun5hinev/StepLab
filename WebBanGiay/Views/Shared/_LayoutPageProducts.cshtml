@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html>
+
+    @Html.Partial("_PartialPageLinkHead")
+
+<body>
+    <header class="bg-header">
+        @Html.Partial("_PartialPageHeader")
+    </header>
+
+    <div class="container d-flex mt-5">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="filter-box">
+                    <h5 class="bg-black p-3 m-0 border-bottom" style="color:aliceblue" data-bs-toggle="collapse" data-bs-target="#Danhmuc " aria-expanded="false" aria-controls="Danhmuc">Danh mục giày</h5>
+                    @if (ViewBag.DanhMuc != null)
+                    {
+                        <div id="Danhmuc" data-bs-parent="#accordionExample">
+                            @foreach (var cd in ViewBag.DanhMuc)
+                            {
+                                <a href="/Products/Index?danhmucid=@cd.IdDMuc"
+                                   class="list-group-item px-3 py-2">
+                                    @cd.tenDMuc
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Không có chủ đề nào.</p>
+                    }
+
+                    <h5 class="bg-black p-3 m-0" style="color:aliceblue" data-bs-toggle="collapse" data-bs-target="#Gia" aria-expanded="false" aria-controls="Gia">Lọc theo giá</h5>
+                    <div id="Gia" data-bs-parent="#accordionExample">
+                        <a href="/Products/Index?gia=duoi1trieu" class="list-group-item px-3 py-2">Dưới 1.000.000₫</a>
+                        <a href="/Products/Index?gia=1-1trieu5" class="list-group-item px-3 py-2">1.000.000₫ – 1.500.000₫</a>
+                        <a href="/Products/Index?gia=1trieu5-2trieu" class="list-group-item px-3 py-2">1.500.000₫ – 2.000.000₫</a>
+                        <a href="/Products/Index?gia=tren2trieu" class="list-group-item px-3 py-2">Trên 2.000.000₫</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-sm-9">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @Html.Partial("_PartialPageFooter")
+
+
+</body>
+</html>

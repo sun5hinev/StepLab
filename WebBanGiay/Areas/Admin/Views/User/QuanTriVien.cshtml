@@ -1,0 +1,80 @@
+﻿@model List<WebBanGiay.Models.Identity.AppUser>
+@{
+    ViewBag.Title = "NhanVien";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Quản lý tài khoản</li>
+        <li class="breadcrumb-item active" aria-current="page">Quản trị viên</li>
+    </ol>
+</nav>
+<h2 class="">Danh sách các Quản trị viên</h2>
+<hr />
+<div class="col-12">
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+
+                        <th>Username</th>
+                        <th>Họ và tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Giới tính</th>
+                        <th>Số điện thoại</th>
+                        <th>Email</th>
+                        <th>Địa chỉ</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in Model)
+                    {
+                        <tr>
+                            <td>@i.UserName</td>
+                            <td>@i.HoTen</td>
+                            <td>@i.NgaySinh</td>
+                            <td>@i.Gioitinh</td>
+                            <td>@i.PhoneNumber</td>
+                            <td>@i.Email</td>
+                            <td>
+                                @{
+                                    string diaChi = i.DiaChi + ", " + i.PhuongXa
+                                        + ", " + i.QuanHuyen
+                                        + ", " + i.ThanhPho;
+                                }
+                                @diaChi
+                            </td>
+                            <td>
+
+                                <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Thao tác
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/Admin/User/Info/@i.Id">Xem thông tin</a></li>
+                                    <li>
+                                        <form action="/Admin/User/thuQuyen" method="post">
+                                            <input type="hidden" name="Id" value="@i.Id" />
+                                            <input class="dropdown-item" type="submit" value="Thu hồi quyền">
+                                        </form>
+                                    </li>
+                                    <li><a class="dropdown-item" href="#">Reset mật khẩu</a></li>
+                                    <li>
+                                        <form action="/Admin/User/Delete" method="post">
+                                            <input type="hidden" name="Id" value="@i.Id" />
+                                            <input class="dropdown-item" type="submit" value="Xóa tài khoản">
+                                        </form>
+                                    </li>
+                                </ul>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

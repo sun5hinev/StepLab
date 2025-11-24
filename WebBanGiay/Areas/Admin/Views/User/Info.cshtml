@@ -1,0 +1,83 @@
+﻿@model WebBanGiay.Models.Identity.AppUser
+@{
+    ViewBag.Title = "updateInfo";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+<h2 class="text-center">Thông tin tài khoản</h2>
+
+<form action="/Admin/User/updateInfo" method="post">
+    <div class="w-75 mx-auto">
+        <div class="mb-3">
+            <input type="hidden" class="form-control" name="Id"
+                   value="@Model.Id">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" name="UserName" disabled
+                   value="@Model.UserName">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Họ và tên</label>
+            <input type="text" class="form-control" name="HoTen"
+                   value="@Model.HoTen">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ngày sinh</label>
+            <input type="date" class="form-control" name="NgaySinh"
+                   value="@(Model?.NgaySinh?.ToString("yyyy-MM-dd"))" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Giới tính</label>
+            <select class="form-select" name="Gioitinh">
+                @{
+                    List<string> gt = new List<string> { "Nam", "Nữ" };
+                }
+                @foreach (var i in gt)
+                {
+                    if (i == Model.Gioitinh)
+                    {
+                        <option value="@i" selected>@i</option>
+                    }
+                    else
+                    {
+                        <option value="@i">@i</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Đỉa chỉ nhà</label>
+            <input type="text" class="form-control" placeholder="Số nhà" name="DiaChi"
+                   value="@Model.DiaChi">
+        </div>
+        <div class="row">
+            <div class="col-sm-4 mb-3">
+                <label class="form-label">Phường/Xã</label>
+                <input type="text" class="form-control" placeholder="Phường/Xã" name="PhuongXa"
+                       value="@Model.PhuongXa">
+            </div>
+            <div class="col-sm-4 mb-3">
+                <label class="form-label">Quận/Huyện</label>
+                <input type="text" class="form-control" placeholder="Quận/Huyện" name="QuanHuyen"
+                       value="@Model.QuanHuyen">
+            </div>
+            <div class="col-sm-4 mb-3">
+                <label class="form-label">Tỉnh/Thành Phố</label>
+                <input type="text" class="form-control" placeholder="Tỉnh/Thành Phố" name="ThanhPho"
+                       value="@Model.ThanhPho">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số điện thoại</label>
+            <input type="number" class="form-control" placeholder="Số điện thoại" name="PhoneNumber"
+                   value="@Model.PhoneNumber">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Gmail</label>
+            <input type="email" class="form-control" placeholder="Gmail" name="Email"
+                   value="@Model.Email">
+        </div>
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+        </div>
+    </div>
+</form>

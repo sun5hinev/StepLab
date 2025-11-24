@@ -1,0 +1,183 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+<h2>Admin</h2>
+
+<!-- Stats Cards -->
+<div class="row g-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #e7f3ff;">
+                <i class="bi bi-currency-dollar" style="color: #0066cc;"></i>
+            </div>
+            <div class="stat-label">Doanh thu tháng</div>
+            <div class="stat-value">67.5M</div>
+            <div class="stat-change positive">
+                <i class="bi bi-arrow-up"></i> +12.5%
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fff3e6;">
+                <i class="bi bi-cart-check" style="color: #ff9800;"></i>
+            </div>
+            <div class="stat-label">Đơn hàng</div>
+            <div class="stat-value">342</div>
+            <div class="stat-change positive">
+                <i class="bi bi-arrow-up"></i> +8.2%
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #e8f5e9;">
+                <i class="bi bi-box-seam" style="color: #4caf50;"></i>
+            </div>
+            <div class="stat-label">Sản phẩm</div>
+            <div class="stat-value">1,248</div>
+            <div class="stat-change positive">
+                <i class="bi bi-arrow-up"></i> +24
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: #fce4ec;">
+                <i class="bi bi-people" style="color: #e91e63;"></i>
+            </div>
+            <div class="stat-label">Khách hàng</div>
+            <div class="stat-value">8,562</div>
+            <div class="stat-change positive">
+                <i class="bi bi-arrow-up"></i> +156
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart -->
+<div class="chart-card">
+    <h3 class="card-title">Doanh thu 6 tháng gần đây</h3>
+    <canvas id="revenueChart" height="80"></canvas>
+</div>
+
+<!-- Tables -->
+<div class="row g-4 mt-1">
+    <div class="col-lg-7">
+        <div class="table-card">
+            <h3 class="card-title">Sản phẩm bán chạy</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Đã bán</th>
+                            <th>Doanh thu</th>
+                            <th>Tồn kho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="product-img me-3">👟</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Nike Air Max 270</div>
+                                        <small class="text-muted">SKU: NK270-BLK</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><strong>245</strong></td>
+                            <td><strong>98.000.000đ</strong></td>
+                            <td><span class="status-badge success">Còn hàng</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="product-img me-3">👟</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Adidas Ultraboost</div>
+                                        <small class="text-muted">SKU: AD-UB22</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><strong>198</strong></td>
+                            <td><strong>85.500.000đ</strong></td>
+                            <td><span class="status-badge success">Còn hàng</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="product-img me-3">👟</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Puma RS-X</div>
+                                        <small class="text-muted">SKU: PM-RSX</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><strong>176</strong></td>
+                            <td><strong>72.400.000đ</strong></td>
+                            <td><span class="status-badge warning">Sắp hết</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="product-img me-3">👟</div>
+                                    <div>
+                                        <div style="font-weight: 600;">Converse Chuck 70</div>
+                                        <small class="text-muted">SKU: CV-C70</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><strong>164</strong></td>
+                            <td><strong>45.600.000đ</strong></td>
+                            <td><span class="status-badge success">Còn hàng</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="table-card">
+            <h3 class="card-title">Đơn hàng gần đây</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#DH1247</strong></td>
+                            <td>Nguyễn Văn A</td>
+                            <td><span class="status-badge success">Hoàn thành</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH1246</strong></td>
+                            <td>Trần Thị B</td>
+                            <td><span class="status-badge warning">Đang giao</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH1245</strong></td>
+                            <td>Lê Văn C</td>
+                            <td><span class="status-badge pending">Chờ xử lý</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH1244</strong></td>
+                            <td>Phạm Thị D</td>
+                            <td><span class="status-badge success">Hoàn thành</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

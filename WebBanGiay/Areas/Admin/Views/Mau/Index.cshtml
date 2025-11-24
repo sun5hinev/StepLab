@@ -1,0 +1,80 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Màu sắc</li>
+    </ol>
+</nav>
+<h2 class="">Quản lý màu</h2>
+<hr />
+
+<div class="col-12">
+    <div class="card-header">
+        <a class="btn btn-primary mt-2 mb-3" id="btn">Thêm màu</a>
+        <form method="post" action="@(ViewBag.Mess != "Edit" ? "/Admin/Mau/Create" : "/Admin/Mau/Edit")" id="them" class="@(ViewBag.Mess == "Edit" ? "" : "d-none")">
+            <div class="row">
+                <div class="mb-3 col-sm-3">
+                    <label class="form-label">Tên sản phẩm</label>
+                    @if (ViewBag.Mess == "Edit")
+                    {
+                        <input name="IdMau" type="hidden" value="@ViewBag.Mau.IdMau" />
+                    }
+                    <input type="text" name="tenMau" class="form-control" placeholder="Tên màu"
+                           value="@(ViewBag.Mess != "Edit" ? "" : ViewBag.Mau.tenMau)">
+                </div>
+                <div class="mb-3 col-sm-2">
+                    <label class="form-label">Mã màu</label>
+                    <input type="color" name="maMau" class="form-control"
+                           value="@(ViewBag.Mess != "Edit" ? "" : ViewBag.Mau.maMau)">
+                </div>
+                <div class="col-sm-3 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                        @(ViewBag.Mess != "Edit" ? "Thêm" : "Sửa")
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="table-card mt-2">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tên màu</th>
+                        <th>Mã màu</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in ViewBag.dsMau)
+                    {
+                        <tr>
+                            <td>@i.tenMau</td>
+                            <td>@i.maMau</td>
+                            <td class="d-flex">
+                                <a href="/Admin/Mau/Edit/@i.IdMau" class="btn btn-warning mx-2" id="btn">Sửa</a>
+                                <form method="post" action="/Admin/Mau/Delete/@i.IdMau">
+                                    <button class="btn btn-danger" type="submit">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var btn = document.getElementById('btn');
+    var form = document.getElementById('them');
+    btn.addEventListener('click', () => {
+        form.classList.toggle('d-none');
+    });
+</script>

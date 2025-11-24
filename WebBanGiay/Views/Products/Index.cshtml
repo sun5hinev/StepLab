@@ -1,0 +1,95 @@
+﻿@model List<WebBanGiay.Models.sanPham>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPageProducts.cshtml";
+}
+
+<div class="row w-100">
+    <h3 class="text-black fw-bold">Danh sách sản phẩm</h3>
+    <div class="col-sm-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <form action="/Products/Index" method="get" class="d-flex align-items-center mt-2">
+                <label class="me-2 fw-semibold">Sắp xếp theo:</label>
+                <select name="sort" class="form-select" style="width:180px;" onchange="this.form.submit();">
+                    <option value="df" @(Request.QueryString["sort"] == "df" ? "selected" : "")>Mặc định</option>
+                    <option value="tang" @(Request.QueryString["sort"] == "tang" ? "selected" : "")>Giá tăng dần</option>
+                    <option value="giam" @(Request.QueryString["sort"] == "giam" ? "selected" : "")>Giá giảm dần</option>
+                </select>
+            </form>
+        </div>
+
+
+        <div class="row row-cols-2 row-cols-md-3 g-4 spResponsive">
+            @foreach (var sp in Model.Take(4))
+            {
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="@(sp.Anh.FirstOrDefault().ImageURL == null ? "" : sp.Anh.FirstOrDefault().ImageURL)" class="card-img-top" alt="@sp.tenSP">
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="@Url.Action("Detail", "Products", new { id = sp.IdSP })" class="text-decoration-none text-black">@sp.tenSP</a></h5>
+                            <p class="card-text fw-bold fs-6">
+                                <i class="bi bi-currency-dollar"></i>
+                                @String.Format("{0:N0}", sp.Gia)<sup>đ</sup>
+                            </p>
+                            <div>
+                                <button class="buttonAddGH btn btn-outline-dark my-1"><i class="bi bi-bag-check"></i><text class="gh d-none"> Thêm giỏ hàng</text></button>
+                                <a href="@Url.Action("Detail", "Products", new { id = sp.IdSP })" class="buttonAddGH btn btn-outline-primary"><i class="bi bi-eye"></i><text class="gh d-none"> Xem</text></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        @if (ViewBag.NoOfPages > 1)
+        {
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    <li class="page-item @(ViewBag.Page <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("Index", new {
+           page = ViewBag.Page - 1,
+           sort = Request["sort"],
+           gia = Request["gia"],
+           danhmucid = Request["danhmucid"]
+       })">
+                            &laquo; Trước
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= ViewBag.NoOfPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                            <a class="page-link"
+                               href="@Url.Action("Index", new {
+               page = i,
+               sort = Request["sort"],
+               gia = Request["gia"],
+               danhmucid = Request["danhmucid"]
+           })">@i</a>
+    </li>
+}
+
+                    <!-- Nút Trang Sau -->
+                    <li class="page-item @(ViewBag.Page >= ViewBag.NoOfPages ? "disabled" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("Index", new {
+           page = ViewBag.Page + 1,
+           sort = Request["sort"],
+           gia = Request["gia"],
+           danhmucid = Request["danhmucid"]
+       })">
+                            Sau &raquo;
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+    </div>
+</div>
+
+

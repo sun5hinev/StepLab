@@ -1,0 +1,94 @@
+﻿@model WebBanGiay.Models.GioHang
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<h2>Thanh toán</h2>
+
+@if (Model?.GioHangChiTiets == null || Model.GioHangChiTiets.Count == 0)
+{
+    <p>Giỏ hàng trống.</p>
+}
+else
+{
+    <form method="post" action="/Shopping/Checkout">
+        <div class="mb-3">
+            <label class="form-label">Tên người nhận</label>
+            <input type="hidden" name="Id" class="form-control" required
+                   value="@ViewBag.Info.Id" />
+            <input type="text" name="HoTen" class="form-control" required
+                   value="@ViewBag.Info.HoTen" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số điện thoại</label>
+            <input type="text" name="receiverPhone" class="form-control" required 
+                   value="@ViewBag.Info.PhoneNumber"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Địa chỉ giao hàng</label>
+            @{ 
+                var diaChi = ViewBag.Info.DiaChi + "," + ViewBag.Info.PhuongXa
+                    + "," + ViewBag.Info.QuanHuyen
+                    + "," + ViewBag.Info.ThanhPho;
+
+             }
+            <input type="text" name="diaChi" class="form-control" required
+                   value="@diaChi">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phương thức thanh toán</label>
+            <select id="paymentMethod" name="phuongThuc" class="form-select" onchange="toggleQR()">
+                <option value="COD">COD</option>
+                <option value="QR">QR</option>
+            </select>
+        </div>
+
+        <div id="qrCodeContainer" class="mb-3" style="display:none;">
+            <label class="form-label">Quét mã QR để thanh toán:</label>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=ThanhToan" alt="QR code" />
+        </div>
+
+        <h4>Chi tiết giỏ hàng</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.GioHangChiTiets)
+                {
+                    var sp = item.sanPhamBienThe?.sanPham;
+                    <tr>
+                        <td>@(sp?.tenSP ?? "Không xác định")</td>
+                        <td>@(sp?.Gia.ToString("N0") ?? "0")₫</td>
+                        <td>@item.SlMua</td>
+                        <td>@(item.SlMua * (sp?.Gia ?? 0))₫</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Tổng</td>
+                    <td>@Model.GioHangChiTiets.Sum(i => i.SlMua * (i.sanPhamBienThe?.sanPham?.Gia ?? 0)).ToString("N0")₫</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <button type="submit" class="btn btn-success">Xác nhận thanh toán</button>
+    </form>
+}
+
+@section Scripts {
+    <script>
+        function toggleQR() {
+            var method = document.getElementById("paymentMethod").value;
+            var qr = document.getElementById("qrCodeContainer");
+            qr.style.display = (method === "QR") ? "block" : "none";
+        }
+    </script>
+}

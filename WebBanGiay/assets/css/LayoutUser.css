@@ -1,0 +1,178 @@
+﻿:root {
+    --mau-header: white;
+    --mau-flooter: black;
+}
+* {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+
+    margin: 0;
+    padding: 0;
+}
+.bg-header {
+    background: var(--mau-header) !important;
+}
+.navbar {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.nav-link, .color-tex {
+    color: black !important;
+}
+.navbar .nav-link:hover {
+    color: #ffc107 !important;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 5px #ffc107;
+    border-color: #ffc107;
+}
+/*dropdow user nà*/
+.menu-user {
+    transform: translateX(-20%);
+    padding: 0px;
+    border-radius: 0 !important;
+    border: rgba(0,0,0,0.5) !important;
+    opacity: 0.85;
+}
+    .menu-user li a{
+    }
+    /*-----------------*/
+    .carousel-indicators .active {
+        background: #fff !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+#bannerCarousel {
+    box-shadow: 0px 2px 9px rgb(0, 0, 0, 0.5) !important;
+}
+/*search*/
+.tim {
+    background: rgba(170, 173, 179, 0.2) !important;
+    padding: 5px 8px !important;
+    border: none;
+    border-radius: 10px;
+    width: 60%;
+}
+    .tim:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+/*san oham*/
+.boder-line-bottoma::after {
+    border: 1px solid black !important;
+}
+.card {
+    box-shadow: 0px 3px 10px rgb(0, 0, 0, 0.2) !important;
+    border: none !important;
+}
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.35em 0.45em;
+    }
+  /*Gio hang*/
+.buttonAddGH:hover {
+    transition: 1s;
+}
+.buttonAddGH:hover > .gh {
+    transition: 1s;
+    display: inline !important;
+}
+.addGh{
+    background: black !important;
+    border-radius: 0px !important;
+
+}
+    .addGh:hover{
+        border: 1px solid black !important;
+        background: white !important;
+        color: black !important;
+        transition: 0.8s;
+    }
+    .spnd {
+        border-bottom: 12px !important;
+    }
+
+.bg-black-hover {
+    background: white;
+    color: black !important;
+    border: 1px solid black !important;
+}
+.bg-black-hover:hover {
+    background: black !important;
+    color: white !important;
+}
+.bg-white-hover {
+    background: black !important;
+    color: white !important;
+    border: 1px solid black !important;
+}
+
+    .bg-white-hover:hover {
+        background: white !important;
+        color: black !important;
+    }
+
+.navbar-collapse.collapse.show {
+    padding: 10px 15px;
+}
+
+    .navbar-collapse.collapse.show .nav-link {
+        color: white;
+    }
+
+        .navbar-collapse.collapse.show .nav-link:hover {
+            color: #ffc107;
+        }
+
+/*Dang nhap dang ky*/
+.login-form {
+    width: 100% !important;
+    height: 70% !important;
+}
+.login-form form div button{
+    background: black;
+    color: white;
+    font-weight: 800;
+}
+    .login-form form div button:hover{
+        border: 1px solid black;
+        transition: 0.5s;
+    }
+.login-form form div input{
+    border-radius: 2px;
+}
+    .login-form form div input:focus {
+        outline: none;
+        box-shadow: none;
+        border: 1px solid black;
+        transition: 0.8s;
+    }
+    /* --- Footer --- */
+    footer {
+        background: var(--mau-flooter) !important;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 40px;
+    }
+
+    footer a {
+        color: #ffc107;
+        text-decoration: none;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+
+@media screen and (max-width: 768px){
+    .login-form {
+        width: 100% !important;
+        height: 60% !important;
+    }
+}

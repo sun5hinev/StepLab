@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPageDashBoard.cshtml";
+}
+
+
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">DashBoard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Size giày</li>
+    </ol>
+</nav>
+<h2 class="">Size giày</h2>
+<hr />
+
+<div class="col-12">
+    <div class="card-header">
+        <a class="btn btn-primary mt-2 mb-3" id="btn">Thêm Size giày</a>
+        <form method="post" action="/Admin/Size/Create" id="them" class="@(ViewBag.Mess == "Edit" ? "" : "d-none")">
+            <div class="row">
+                <div class="mb-3 col-sm-3">
+                    <label class="form-label">Tên Size</label>
+                    <input type="text" name="tenSize" class="form-control" placeholder="Số size giày">
+                </div>
+                <div class="col-sm-3 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Thêm</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="table-card mt-2">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Mã Size</th>
+                        <th>Tên Size</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in ViewBag.dsSize)
+                    {
+                        <tr>
+                            <td>@i.IdSize</td>
+                            <td>@i.tenSize</td>
+                            <td>
+                                <form method="post" action="/Admin/Size/Delete/@i.IdSize">
+                                    <button class="btn btn-danger" type="submit">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>var btn = document.getElementById('btn');
+    var form = document.getElementById('them');
+    btn.addEventListener('click', () => {
+        form.classList.toggle('d-none');
+    });
+</script>

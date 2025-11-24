@@ -1,0 +1,94 @@
+﻿@model WebBanGiay.Models.sanPham
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="d-flex">
+    <div class="row">
+        <div class="col-sm-5 text-center position-sticky fixed-col">
+            <img id="mainImage" src="@ViewBag.Images[0]" class="img-fluid rounded shadow w-100" alt="Ảnh sản phẩm" style="max-width: 300px; max-height: 300px; width: auto; height: auto;">
+            <div class="d-flex justify-content-center mt-3 flex-wrap">
+                @for (int i = 0; i < ViewBag.Images.Count; i++)
+                {
+                    <img src="@ViewBag.Images[i]" class="thumbnail m-1 rounded"
+                         style="width:60px; height:60px; object-fit:cover; cursor:pointer;"
+                         onclick="document.getElementById('mainImage').src='@ViewBag.Images[i]'">
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-7 col-sm-7 col-xl-7 ps-4">
+            <h3>@Model.tenSP</h3>
+            <h4 class="text-danger">@Model.Gia.ToString("N0") ₫</h4>
+
+            <p>
+                <b>Tình trạng:</b>
+                @(Model.sanPhamBienThe.FirstOrDefault()?.SoLuong > 0 ? "Còn hàng" : "Hết hàng")
+            </p>
+
+            <div class="mb-3">
+                <label>Size:</label>
+                <div class="d-flex gap-2">
+                    @foreach (var size in ViewBag.Sizes)
+                    {
+                        <button type="button" class="btn bg-black-hover size-btn rounded-0"
+                                onclick="selectSize(this, '@size.IdSize')">
+                            @size.Size.tenSize
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Số lượng:</label>
+                <div class="input-group" style="width:120px;">
+                    <button class="btn bg-black-hover rounded-0" type="button" onclick="changeQuantity(-1)">-</button>
+                    <input type="text" id="quantity" class="form-control text-center border-black" value="1" readonly />
+                    <button class="btn bg-black-hover rounded-0" type="button" onclick="changeQuantity(1)">+</button>
+                </div>
+            </div>
+
+            @{ 
+                bool check = true;
+                if(Model.sanPhamBienThe.FirstOrDefault()?.SoLuong == 0)
+                {
+                    check = false;
+                }
+            }
+            <button class="btn w-100 text-white fw-bold addGh" onclick="addToCart()" @(check ? "" : "disabled")><i class="bi bi-bag-plus-fill"></i> Thêm vào giỏ hàng</button>
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger w-75 mx-2 mt-2">@TempData["Error"]</div>
+            }
+            <hr />
+            <h5>Mô tả sản phẩm</h5>
+            <p>@Model.moTa</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const productId = @Model.IdSP;
+    let selectedSize = null;
+    let quantity = 1;
+
+    function selectSize(btn, idSize) {
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("btn-dark", "active"));
+        btn.classList.add("btn-dark", "active");
+        selectedSize = idSize;
+    }
+
+    function changeQuantity(delta) {
+        quantity = Math.max(1, quantity + delta);
+        document.getElementById("quantity").value = quantity;
+    }
+
+    function addToCart() {
+        if (!selectedSize) {
+            alert("Vui lòng chọn size!");
+            return;
+        }
+        window.location.href = `/Shopping/AddToCart?idSP=${productId}&idSize=${selectedSize}&sl=${quantity}`;
+    }
+</script>

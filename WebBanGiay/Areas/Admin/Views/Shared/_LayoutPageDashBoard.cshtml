@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>@ViewBag.Title</title>
+    <!-- Custom fonts for this template-->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+          rel="stylesheet">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/assets/css/admin.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar dropdown" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="bi bi-shop"></i>
+                ShoeStore
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="/Admin" class="menu-item active">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="menu-item" data-bs-toggle="collapse" href="#sanPhamSubmenu" role="button" aria-expanded="false" aria-controls="sanPhamSubmenu">
+                <i class="bi bi-bag"></i>
+                <span>Sản phẩm</span>
+            </a>
+            <div class="collapse" id="sanPhamSubmenu">
+                <div class="submenu">
+                    <a href="/Admin/SanPham/" class="submenu-item">Danh sách sản phẩm</a>
+                    <a href="/Admin/DanhMuc" class="submenu-item">Danh mục</a>
+                    <a href="/Admin/Hang" class="submenu-item">Hãng</a>
+                    <a href="/Admin/Size" class="submenu-item">Kích thước</a>
+                    <a href="/Admin/Mau" class="submenu-item">Màu sắc</a>
+                </div>
+            </div>
+            <a href="/Admin/HoaDon" class="menu-item">
+                <i class="bi bi-cart3"></i>
+                <span>Đơn hàng</span>
+            </a>
+            <a class="menu-item" data-bs-toggle="collapse" href="#TaikhoanSubmenu" role="button" aria-expanded="false" aria-controls="TaikhoanSubmenu">
+                <i class="bi bi-people"></i>
+                <span>Tài khoản và Roles</span>
+            </a>
+            <div class="collapse" id="TaikhoanSubmenu">
+                <div class="submenu">
+                    <a href="/Admin/User/KhachHang" class="submenu-item">Khách hàng</a>
+                    <a href="/Admin/User/QuanTriVien" class="submenu-item">Quản trị viên</a>
+                    <a href="/Admin/User/Roles" class="submenu-item">Quyền</a>
+                </div>
+            </div>
+            <a href="#" class="menu-item">
+                <i class="bi bi-graph-up"></i>
+                <span>Thống kê</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="bi bi-tags"></i>
+                <span>Khuyến mãi</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="bi bi-gear"></i>
+                <span>Cài đặt</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <div class="top-navbar justify-content-end">
+            <div class="navbar-actions justify-content-end">
+                <button class="icon-btn">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge-notification">5</span>
+                </button>
+                <button class="icon-btn">
+                    <i class="bi bi-gear"></i>
+                </button>
+                <div class="dropdown">
+                    <button class="btn icon-btn icon-admin dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle px-2"></i>
+                        <span>Hi, @User.Identity.Name</span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="userDropdown">
+                        <li>
+                            <a class="dropdown-item" href="/Admin/User/ChangePassword">Đổi mật khẩu</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="/Account/Logout" method="post" style="margin:0;">
+                                <button type="submit" class="dropdown-item">Đăng xuất</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            @RenderBody()
+        </div>
+    </div>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
