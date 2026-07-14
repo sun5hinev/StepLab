@@ -404,6 +404,10 @@
     <Content Include="Views\Shared\_PartialPageHeader.cshtml" />
     <Content Include="Views\Shared\_PartialPageFooter.cshtml" />
     <Content Include="Views\Shared\_PartialPageLinkHead.cshtml" />
+    <Content Include="Views\Account\profile.cshtml" />
+    <Content Include="Views\Account\EditProfile.cshtml" />
+    <Content Include="Views\Account\OrderHistory.cshtml" />
+    <Content Include="Views\Account\OrderDetail.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

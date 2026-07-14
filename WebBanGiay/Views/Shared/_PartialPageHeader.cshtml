@@ -66,8 +66,8 @@
                             <ul class="dropdown-menu menu-user">
                                 @if (User.Identity.IsAuthenticated)
                                 {
-                                    <li><a class="dropdown-item" href="#">Xem thông tin</a></li>
-                                    <li><a class="dropdown-item" href="#">Lịch sử mua hàng</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("profile", "Account")">Xem thông tin</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("OrderHistory", "Account")">Lịch sử mua hàng</a></li>
                                     <li><a class="dropdown-item text-danger" href="/Admin">Trang quản trị</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item" href="@Url.Action("Logout", "Account")">Đăng xuất</a></li>
@@ -75,7 +75,7 @@
                                 else
                                 {
                                     <li><a class="dropdown-item" href="@Url.Action("Login", "Account")">Đăng nhập</a></li>
-                                    <li><a class="dropdown-item" href="#">Đăng ký</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Register", "Account")">Đăng ký</a></li>
                                 }
                             </ul>
                         </li>

@@ -1,0 +1,49 @@
+﻿@model WebBanGiay.Models.HoaDon
+@{
+    ViewBag.Title = "OrderDetail";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container my-5">
+    <h2>Đơn hàng #@Model.IdHoaDon</h2>
+    <p><strong>Ngày đặt:</strong> @Model.NgayDat</p>
+    <p><strong>Trạng thái:</strong> @Model.TinhTrang</p>
+    <p><strong>Địa chỉ giao:</strong> @Model.DiaChiGiaoHang</p>
+    <p><strong>Hình thức thanh toán:</strong> @Model.PhuongThucThanhToan</p>
+    <p><strong>Tổng tiền:</strong> <span class="text-danger fw-bold">@String.Format("{0:N0}", Model.ThanhTien) ₫</span></p>
+
+    <hr>
+
+    <h4>Sản phẩm (@Model.hoaDonChiTiets.Count món)</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int i = 1; }
+            @foreach (var ct in Model.hoaDonChiTiets)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>
+                        Mã SP: @ct.IdSP
+                        @(ct.sanPhamBienThe?.sanPham?.tenSP != null ? "- " + ct.sanPhamBienThe.sanPham.tenSP : "")
+                    </td>
+                    <td>@ct.SoLuong</td>
+                    <td>@String.Format("{0:N0}", ct.Gia) ₫</td>
+                    <td>@String.Format("{0:N0}", ct.SoLuong * ct.Gia) ₫</td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("OrderHistory")" class="btn btn-secondary">Quay lại</a>
+</div>
+

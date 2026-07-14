@@ -1,0 +1,103 @@
+﻿@model WebBanGiay.Models.Identity.AppUser
+@{
+    ViewBag.Title = "EditProfile";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-4">Chỉnh sửa thông tin cá nhân</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["Success"]</div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <form method="post" action="@Url.Action("EditProfile")" class="col-md-8 mx-auto">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="UserName" value="@Model.UserName" />
+
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="row">
+                    <!-- Cột trái -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Họ và tên <span class="text-danger">*</span></label>
+                            <input type="text" name="HoTen" value="@Model.HoTen" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="Email" value="@Model.Email" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" name="PhoneNumber" value="@Model.PhoneNumber" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Giới tính</label>
+                            <select name="Gioitinh" class="form-control">
+                                <option value="">-- Chọn giới tính --</option>
+                                <option value="M" @(Model.Gioitinh == "M" ? "selected" : "")>Nam</option>
+                                <option value="F" @(Model.Gioitinh == "F" ? "selected" : "")>Nữ</option>
+                                <option value="O" @(Model.Gioitinh == "O" ? "selected" : "")>Khác</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ngày sinh</label>
+                            <input type="date" name="NgaySinh" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd"))" class="form-control" />
+                        </div>
+                    </div>
+
+                    <!-- Cột phải -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Địa chỉ chi tiết</label>
+                            <input type="text" name="DiaChi" value="@Model.DiaChi" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phường/Xã</label>
+                            <input type="text" name="PhuongXa" value="@Model.PhuongXa" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Quận/Huyện</label>
+                            <input type="text" name="QuanHuyen" value="@Model.QuanHuyen" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tỉnh/Thành phố</label>
+                            <input type="text" name="ThanhPho" value="@Model.ThanhPho" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5">
+                        Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Profile")" class="btn btn-secondary btn-lg px-5">
+                        Hủy bỏ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

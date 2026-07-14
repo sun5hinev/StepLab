@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "OrderHistory";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Lịch sử mua hàng</h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <h4 class="text-muted">Bạn chưa có đơn hàng nào</h4>
+            <a href="@Url.Action("Index","Home")" class="btn btn-primary">Mua ngay</a>
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var hd in Model)
+                {
+                    <tr>
+                        <td><strong>#HD@hd.IdHoaDon</strong></td>
+                        <td>@(hd.NgayDat?.ToString("dd/MM/yyyy HH:mm"))</td>
+                        <td class="text-danger fw-bold">@String.Format("{0:N0}", hd.ThanhTien) ₫</td>
+                        <td>
+                            @if (hd.TinhTrang == "Hoàn thành")
+                            {<span class="badge bg-success">@hd.TinhTrang</span> }
+                        else if (hd.TinhTrang == "Đã hủy")
+                        { <span class="badge bg-danger">@hd.TinhTrang</span> }
+                    else if (hd.TinhTrang == "Chờ xử lý")
+                    { <span class="badge bg-warning text-dark">@hd.TinhTrang</span> }
+                else
+                { <span class="badge bg-secondary">@hd.TinhTrang</span>}
+                        </td>
+                        <td>
+                            <a href="@Url.Action("OrderDetail", new { id = hd.IdHoaDon })"
+                               class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+

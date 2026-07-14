@@ -12,6 +12,7 @@ using Microsoft.AspNet.Identity.Owin;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web.Helpers;
+using System.EnterpriseServices;
 
 namespace WebBanGiay.Controllers
 {
@@ -80,8 +81,89 @@ namespace WebBanGiay.Controllers
             return RedirectToAction("Login", "Account");
         }
 
+        [Authorize]
+        public ActionResult Profile()
+        {
+            string userId = User.Identity.GetUserId(); 
 
-    
+            using (var db = new AppDbConText())
+            {
+                var user = db.Users.Find(userId); 
 
+                if (user == null)
+                    return RedirectToAction("Login");
+
+                return View(user);
+            }
+        }
+        [Authorize]
+        public ActionResult EditProfile()
+        {
+            string userId = User.Identity.GetUserId();
+            var user = new AppDbConText().Users.Find(userId);
+
+            if (user == null)
+                return RedirectToAction("Login");
+
+            return View(user); 
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public ActionResult EditProfile(AppUser model)
+        {
+            DbProcess dbp = new DbProcess();
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    bool result = dbp.updateUser(model);
+
+                    if (result)
+                    {
+                        TempData["Success"] = "Cập nhật thông tin thành công!";
+                        return RedirectToAction("Profile");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("", "Cập nhật thất bại. Vui lòng thử lại.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", "Lỗi: " + ex.Message);
+                }
+            }
+
+            return View(model);
+        }
+        [Authorize]
+        public ActionResult OrderHistory()
+        {
+            string userId = User.Identity.GetUserId();
+
+            var dsHoaDon = new myDbQL_BanGiay()
+                .hoaDon
+                .Where(h => h.IdUser == userId)
+                .OrderByDescending(h => h.NgayDat)
+                .ToList();
+
+            return View(dsHoaDon);
+        }
+        [Authorize]
+        public ActionResult OrderDetail(int id)
+        {
+            string userId = User.Identity.GetUserId();
+
+            var hd = new myDbQL_BanGiay()
+                .hoaDon
+                .FirstOrDefault(h => h.IdHoaDon == id && h.IdUser == userId);
+
+            if (hd == null)
+                return HttpNotFound();
+
+            return View(hd);
+        }
     }
 }

@@ -1,0 +1,89 @@
+﻿@model WebBanGiay.Models.Identity.AppUser
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Thông tin tài khoản</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>@Model.HoTen</h4>
+                    <small class="text-light">@Model.UserName</small>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="35%">Họ và tên</th>
+                            <td>@Model.HoTen</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+                        <tr>
+                            <th>Số điện thoại</th>
+                            <td>@Model.PhoneNumber</td>
+                        </tr>
+                        <tr>
+                            <th>Giới tính</th>
+                            <td>
+                                @if (Model.Gioitinh == "M")
+                                {<text>Nam</text> }
+                            else if (Model.Gioitinh == "F")
+                            { <text>Nữ</text> }
+                        else if (!string.IsNullOrEmpty(Model.Gioitinh))
+                        { @Model.Gioitinh }
+                    else
+                    { <span class="text-muted">Chưa cập nhật</span>}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Ngày sinh</th>
+                            <td>
+                                @if (Model.NgaySinh.HasValue)
+                                {
+                                    @Model.NgaySinh.Value.ToString("dd/MM/yyyy")
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Chưa cập nhật</span>
+                                }
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Địa chỉ </th>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(Model.DiaChi) ||
+                                     !string.IsNullOrWhiteSpace(Model.PhuongXa) ||
+                                     !string.IsNullOrWhiteSpace(Model.QuanHuyen) ||
+                                     !string.IsNullOrWhiteSpace(Model.ThanhPho))
+                                {
+                                    <text>
+                                        @Model.DiaChi<br />
+                                        @(string.IsNullOrEmpty(Model.PhuongXa) ? "" : Model.PhuongXa + ", ")
+                                        @(string.IsNullOrEmpty(Model.QuanHuyen) ? "" : Model.QuanHuyen + ", ")
+                                        @Model.ThanhPho
+                                    </text>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Chưa cập nhật địa chỉ</span>
+                                }
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("EditProfile", "Account")" class="btn btn-warning btn-lg">
+                            Chỉnh sửa thông tin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
